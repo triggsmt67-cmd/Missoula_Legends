@@ -7,7 +7,7 @@ export const HeroCommunityPartner: GlobalConfig = {
   label: 'Hero Community Partner',
   admin: {
     description:
-      'Manage the single, clearly labeled community partner featured in the homepage hero. Choose Available when unsold, or Sponsored to link a business.',
+      'Manage the single, clearly labeled community partner shown directly below the homepage hero. Choose Available when unsold, or Sponsored to link a business.',
   },
   access: {
     read: () => true,
@@ -30,11 +30,11 @@ export const HeroCommunityPartner: GlobalConfig = {
       type: 'select',
       required: true,
       defaultValue: 'available',
-      label: 'Card State',
+      label: 'Sponsor strip state',
       options: [
         { label: 'Available (Display Tasteful House Invitation)', value: 'available' },
         { label: 'Sponsored (Display Active Community Partner)', value: 'sponsored' },
-        { label: 'Disabled (Hide Hero Sponsor Box Completely)', value: 'disabled' },
+        { label: 'Disabled (Hide Sponsor Strip)', value: 'disabled' },
       ],
       admin: {
         description:
@@ -49,7 +49,7 @@ export const HeroCommunityPartner: GlobalConfig = {
       admin: {
         condition: sponsoredOnly,
         description:
-          'Select any business from your Directory. When selected, the card automatically pulls its business name, category, location, photo, description, and website URL directly from the database. Any fields filled below will override the database values.',
+          'Select any business from your Directory. When selected, the strip uses the business name, photo and destination from the directory. You can override these below. The strip also shows your button label and underwriting message.',
       },
     },
     {
@@ -62,7 +62,7 @@ export const HeroCommunityPartner: GlobalConfig = {
           admin: {
             condition: sponsoredOnly,
             width: '50%',
-            description: 'Card remains in Available state until this date.',
+            description: 'Strip remains in Available state until this date.',
           },
         },
         {
@@ -72,7 +72,7 @@ export const HeroCommunityPartner: GlobalConfig = {
           admin: {
             condition: sponsoredOnly,
             width: '50%',
-            description: 'Card automatically reverts to Available after this date.',
+            description: 'Strip automatically reverts to Available after this date.',
           },
         },
       ],

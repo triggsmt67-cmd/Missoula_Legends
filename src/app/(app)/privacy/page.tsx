@@ -37,7 +37,7 @@ export default function PrivacyPolicyPage() {
       {/* Content */}
       <section className="max-w-[800px] mx-auto px-6 py-16 md:py-24 text-left">
         <div className="prose prose-lg dark:prose-invert max-w-none text-soft-black dark:text-ivory-paper font-serif leading-relaxed">
-          <p className="text-xs font-mono uppercase tracking-wider text-warm-stone mb-8">Last Updated: June 2026</p>
+          <p className="text-xs font-mono uppercase tracking-wider text-warm-stone mb-8">Last Updated: December 2026</p>
           <p>
             At Missoula Legends, we value your trust and are committed to protecting your privacy. This Privacy Policy describes how we collect, use, and protect your information when you interact with our platform, directory, and editorial newsletters.
           </p>
@@ -54,7 +54,10 @@ export default function PrivacyPolicyPage() {
 
           <h3 className="font-serif text-2xl text-deep-spruce dark:text-white mt-10 mb-4">3. Cookies & Tracking</h3>
           <p>
-            We use basic cookies to enhance user experience, save preference selections (such as light/dark mode settings), and gather anonymous analytics about visitor traffic patterns.
+            We use cookies for site features and traffic analytics. The homepage stores the last business
+            postcard shown in your browser. The current tab also remembers its postcard and when you
+            last visited the homepage. This lets us show a different business on a later visit.
+            The site follows your browser’s light or dark mode preference.
           </p>
 
           <h3 className="font-serif text-2xl text-deep-spruce dark:text-white mt-10 mb-4">4. Third-Party Integrations</h3>

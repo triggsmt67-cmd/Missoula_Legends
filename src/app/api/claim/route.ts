@@ -59,7 +59,8 @@ export async function POST(req: NextRequest) {
     const bizname = cleanText(data.get("bizname"), 120);
     const yourname = cleanText(data.get("yourname"), 120);
     const contact = cleanText(data.get("contact"), 320);
-    const trade = cleanText(data.get("trade") ?? "Not specified", 120);
+    // Accept forms opened before the business-type field was renamed.
+    const businessType = cleanText(data.get("businessType") ?? data.get("trade"), 120);
     const notes = cleanMultilineText(data.get("notes") ?? "None", 3000);
 
     if (!bizname || !yourname || !contact) {
@@ -77,7 +78,7 @@ export async function POST(req: NextRequest) {
         `Business Name: ${bizname}`,
         `Contact Name: ${yourname}`,
         `Phone/Email: ${contact}`,
-        `Trade: ${trade || "Not specified"}`,
+        `Business type: ${businessType || "Not specified"}`,
         `Notes: ${notes || "None"}`,
         ``,
         `Submitted via missoulalegends.com/claim`,

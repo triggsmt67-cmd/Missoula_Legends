@@ -275,92 +275,50 @@ export function SponsorRecordCard({
     )
   }
 
-  // =========================================================================
-  // 3. HERO VARIANT (Homepage Hero Section)
-  // =========================================================================
+  // Keep the existing placement key, tracking and custom Payload copy in the slimmer homepage strip.
+  const shortName = businessName === 'Benchmark Automotive Service' ? 'Benchmark' : businessName
+  const linkText = ctaLabel === 'Visit Community Partner' ? `Visit ${shortName}` : ctaLabel
+  const message = supportMessage === 'This sponsorship supports free directory listings and independent local storytelling.'
+    ? `${shortName} helps keep local listings free.`
+    : supportMessage
+
   return (
     <aside
-      aria-label={isSponsored ? `Sponsored community partner: ${businessName}` : 'Community partner opportunity'}
-      className={`w-full max-w-[500px] xl:justify-self-end rounded-[0.45rem] border border-aged-brass/80 bg-deep-spruce p-2.5 sm:p-3 shadow-[0_30px_75px_rgba(23,35,29,0.25)] ${className}`}
+      aria-label={isSponsored ? `Community sponsor: ${businessName}` : 'Community partner opportunity'}
+      className={`border-t border-[#725632]/25 bg-[#f9f6ef] text-[#1e3029] dark:border-[#dbbf8e]/25 dark:bg-[#1c251f] dark:text-[#f4ecdc] ${className}`}
     >
-      <div className="flex items-center justify-between gap-3 px-2 py-2 pb-4 font-mono text-[8px] sm:text-[9px] font-bold uppercase tracking-[0.16em] text-[#E8D8B8]">
-        <span>{headerLabel}</span>
-        <span className="shrink-0 border border-[#E8D8B8]/65 px-2.5 py-1.5 text-[7px] tracking-[0.18em] text-ivory-paper">
-          {isSponsored ? 'Sponsored' : 'Available'}
-        </span>
-      </div>
-
-      <div
-        className="relative overflow-hidden border border-[#D2C4AE] bg-[#F8F4EB] p-5 sm:p-7 text-deep-spruce"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(168,132,79,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(168,132,79,0.07) 1px, transparent 1px)',
-          backgroundSize: '20px 20px',
-        }}
-      >
-        <span aria-hidden="true" className="absolute left-2.5 top-2.5 h-6 w-6 border-l border-t border-aged-brass" />
-        <span aria-hidden="true" className="absolute bottom-2.5 right-2.5 h-6 w-6 border-b border-r border-aged-brass" />
-
-        <div className="flex items-start justify-between gap-5 border-b border-[#CFC1AA] pb-5">
-          <div>
-            <p className="font-mono text-[8px] font-bold uppercase tracking-[0.19em] text-oxblood-brown">
-              {isSponsored ? 'Community Partner Record' : 'Partnership Record'}
-            </p>
-            <p className="mt-2 font-mono text-[9px] tracking-[0.13em] text-warm-stone">{recordCode}</p>
-          </div>
-          <div className="relative grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full border border-aged-brass font-serif text-xl text-oxblood-brown outline outline-1 outline-offset-[-6px] outline-dashed outline-aged-brass/75 sm:h-[68px] sm:w-[68px] sm:text-2xl">
-            {logoUrl ? (
-              <Image
-                src={logoUrl}
-                alt={logoAlt}
-                fill
-                sizes="68px"
-                quality={65}
-                className="object-contain p-2.5"
-              />
-            ) : (
-              monogram
-            )}
-          </div>
+      <div className="mx-auto grid w-[calc(100%-clamp(40px,12vw,76px))] max-w-[1256px] grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 pt-[18px] pb-3 min-[741px]:w-[90.8%] min-[741px]:grid-cols-[auto_minmax(0,1fr)_auto] min-[741px]:gap-y-1 min-[741px]:py-5 lg:flex lg:gap-[18px] lg:py-[23px] xl:w-[86.7%] xl:gap-6">
+        <div className="relative grid h-[57px] w-[75px] shrink-0 place-items-center overflow-hidden rounded-[3px] bg-deep-spruce font-serif text-2xl text-ivory-paper max-[365px]:w-[60px] min-[741px]:row-span-2 min-[741px]:h-[73px] min-[741px]:w-[84px] lg:h-[72px] lg:w-[107px]">
+          {logoUrl ? (
+            <Image src={logoUrl} alt="" fill sizes="107px" className="object-cover saturate-75" />
+          ) : (
+            <span aria-hidden="true">{monogram}</span>
+          )}
         </div>
-
-        <div className="py-5 sm:py-6">
-          <p className="font-mono text-[8px] font-bold uppercase tracking-[0.16em] text-warm-stone">
-            {isSponsored ? 'Presented by' : 'An exclusive opportunity'}
-          </p>
-          <h2 className="mt-2 font-serif text-[1.7rem] font-normal leading-[1.04] tracking-tight text-deep-spruce sm:text-[2rem]">
+        <div className="min-w-0 wrap-anywhere">
+          <div className="font-mono text-[10px] leading-snug font-semibold tracking-[0.17em] text-[#71402f] uppercase dark:text-[#e7bb7b]">
+            {isSponsored ? 'Community sponsor' : 'Sponsorship available'}
+          </div>
+          <h2 className="mt-1 font-serif text-[22px] leading-[1.1] font-medium tracking-[-0.018em] min-[741px]:text-2xl lg:text-[clamp(23px,2.11vw,31px)]">
             {businessName}
           </h2>
-          <div className="mt-3.5 flex flex-wrap gap-x-4 gap-y-2 font-mono text-[8px] font-bold uppercase tracking-[0.12em] text-oxblood-brown">
-            {details.map((detail) => (
-              <span key={detail}>{detail}</span>
-            ))}
-          </div>
-          <p className="mt-4 font-serif text-base italic leading-relaxed text-smoked-olive">{description}</p>
         </div>
-
+        <p className="col-span-full text-[13px] leading-relaxed text-pretty wrap-anywhere text-[#444d47] min-[741px]:col-start-2 min-[741px]:col-end-3 min-[741px]:row-start-2 lg:ml-[1.7vw] lg:max-w-[43ch] lg:border-l lg:border-[#725632]/25 lg:pl-[3vw] lg:text-[13.5px] dark:text-[#d1d2c8] lg:dark:border-[#dbbf8e]/25">
+          {isSponsored ? `${message} Sponsorship never affects editorial coverage.` : description}
+        </p>
         <SponsorTrackingLink
           href={ctaUrl}
-          rel={isSponsored && isExternalUrl ? 'sponsored nofollow noopener' : undefined}
+          rel={isSponsored && isExternalUrl ? 'sponsored nofollow noopener noreferrer' : undefined}
           target={isExternalUrl ? '_blank' : undefined}
           sponsorName={businessName}
-                placement={variant}
-          className="flex min-h-12 items-center justify-between gap-4 border-y border-[#CFC1AA] py-3.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-oxblood-brown transition-colors hover:text-deep-spruce focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-aged-brass"
+          placement={variant}
+          className="col-span-full -my-1 inline-flex min-h-11 items-center justify-self-start gap-3 text-[13px] font-bold wrap-anywhere underline decoration-aged-brass/60 underline-offset-[6px] hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4 min-[741px]:col-start-3 min-[741px]:row-span-2 min-[741px]:row-start-1 min-[741px]:max-w-[24vw] lg:ml-auto lg:max-w-[18rem]"
         >
-          <span>{ctaLabel}</span>
-          <span aria-hidden="true">&rarr;</span>
+          {linkText}
+          <svg viewBox="0 0 24 24" width="17" className="shrink-0" aria-hidden="true">
+            <path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </SponsorTrackingLink>
-
-        <p className="mt-4 text-[11px] leading-relaxed text-smoked-olive">
-          {isSponsored
-            ? supportMessage
-            : 'Interested in becoming the single community partner featured here? Let’s talk.'}
-        </p>
-        {isSponsored && (
-          <p className="mt-2 font-mono text-[7px] uppercase leading-relaxed tracking-[0.08em] text-[#7C6545]">
-            {trustDisclosure}
-          </p>
-        )}
       </div>
     </aside>
   )

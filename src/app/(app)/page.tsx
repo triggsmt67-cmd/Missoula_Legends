@@ -10,6 +10,7 @@ import { BusinessOwnerCTA } from '@/components/BusinessOwnerCTA'
 import { ScrollReveal } from '@/components/ScrollReveal'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
+import { ListingHero, POSTCARD_SLUGS } from '@/components/ListingHero'
 import { SponsorRecordCard } from '@/components/SponsorRecordCard'
 import { getActiveSponsorPlacement } from '@/lib/sponsorship'
 import { FeaturedImage } from '@/components/FeaturedImage'
@@ -83,6 +84,7 @@ export const revalidate = 14400
 export default async function Home() {
   const heroPlacement = await getActiveSponsorPlacement({ placementKey: 'homepage-hero' })
   let articles: HomeArticle[] = []
+  let postcardListings: HomeListing[] = []
   let recentListings: HomeListing[] = []
   let guideListings: HomeListing[] = []
   let curatorProfile: HomeCuratorProfile | null = null
@@ -98,6 +100,7 @@ export default async function Home() {
         resArticles,
         resRecentDirectory,
         resGuideDirectory,
+        resPostcards,
         profile,
         resHistory,
       ] = await Promise.all([
@@ -148,6 +151,18 @@ export default async function Home() {
             ]
           },
         }).catch(() => ({ docs: [] })),
+        payload.find({
+          overrideAccess: false,
+          collection: 'directory',
+          depth: 1,
+          limit: POSTCARD_SLUGS.length,
+          select: { slug: true, businessName: true, category: true, neighborhood: true, featuredImage: true },
+          where: {
+            slug: { in: POSTCARD_SLUGS },
+            _status: { equals: 'published' },
+            listingStatus: { not_equals: 'unlisted' },
+          },
+        }).catch(() => ({ docs: [] })),
         payload.findGlobal({ overrideAccess: false, slug: 'curator-profile', depth: 1 }).catch(() => null),
         payload.find({
           overrideAccess: false,
@@ -167,6 +182,7 @@ export default async function Home() {
 
       recentListings = resRecentDirectory.docs as HomeListing[]
       guideListings = resGuideDirectory.docs as HomeListing[]
+      postcardListings = resPostcards.docs as HomeListing[]
       curatorProfile = profile as HomeCuratorProfile | null
       historyStories = resHistory.docs as HomeHistoryStory[]
     } catch (error: unknown) {
@@ -229,59 +245,8 @@ export default async function Home() {
       {/* Header Navigation */}
       <Header />
 
-      {/* Editorial hero with a CMS-managed, clearly labeled community partner record */}
-      <section className="relative flex min-h-[82vh] items-center overflow-hidden border-b border-warm-limestone/40 bg-[#EDE8DF] py-16 dark:border-warm-limestone/10 dark:bg-[#141815] sm:py-20 lg:py-24">
-        {/* Map Background Watermark */}
-        <div 
-          className="absolute inset-0 z-0 hidden md:block opacity-[0.20] sm:opacity-[0.18] dark:opacity-[0.12] pointer-events-none mix-blend-multiply dark:mix-blend-screen bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: 'url("/media/missoula-historical-map-panoramic.webp")' }}
-        />
-        {/* Subtle Coordinate Grid Overlay */}
-        <div className="absolute inset-0 z-0 opacity-[0.025] dark:opacity-[0.015] pointer-events-none bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:32px_32px]" />
-
-        {/* Soft Ambient Fade to Keep Text Crisp */}
-        <div className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-[#EDE8DF]/88 via-[#EDE8DF]/65 to-[#EDE8DF]/25 dark:from-[#141815]/90 dark:via-[#141815]/70 dark:to-[#1D2822]/40" />
-        
-        <div className="relative z-10 mx-auto grid w-full max-w-[1320px] items-center gap-12 px-5 sm:px-8 xl:grid-cols-[minmax(0,1.08fr)_minmax(390px,0.92fr)] xl:gap-16">
-          <div className="flex max-w-3xl flex-col items-start text-left xl:max-w-[42rem]">
-            <span className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-oxblood-brown dark:text-aged-brass font-bold mb-4 sm:mb-6 drop-shadow-sm">
-              Missoula Legends
-            </span>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] xl:text-[4.5rem] font-serif text-[#17231D] dark:text-white tracking-tight leading-[1.05] mb-5 md:mb-8 font-normal drop-shadow-sm">
-              The Stories Behind the<br className="hidden sm:inline" /> Places Missoula Knows.
-            </h1>
-            <div className="font-sans text-base sm:text-[1.05rem] text-deep-spruce/90 dark:text-ivory-paper/80 font-medium tracking-wide leading-[1.6] max-w-[38ch] sm:max-w-[50ch] lg:max-w-[58ch] mb-8 md:mb-12 drop-shadow-sm text-left flex flex-col gap-4">
-              <p>
-                Missoula Legends is a community publication and local directory built around the businesses, landmarks, and neighborhood institutions that give Missoula its character.
-              </p>
-              <p>
-                We tell the stories behind the shops, restaurants, trades, gathering places, and local names people know — the places that have helped shape the town, one customer, project, meal, repair, or conversation at a time.
-              </p>
-              <p className="font-semibold text-[#17231D] dark:text-white">
-                No rankings. No pay-to-play. Just a homegrown record of the people and places that make Missoula feel like Missoula.
-              </p>
-              <p className="text-sm sm:text-[0.95rem] text-smoked-olive dark:text-ivory-paper/75 font-normal">
-                Editorial inclusion cannot be purchased. Missoula Legends may be supported through reader contributions, clearly labeled sponsorships, and optional services for local business owners.
-              </p>
-            </div>
-            <div className="flex flex-col sm:flex-row items-center gap-4 mt-2 w-full sm:w-auto">
-              <Link
-                href="/directory"
-                className="inline-flex items-center justify-center bg-[#23332e] text-[#f7f4ed] hover:bg-aged-brass hover:text-[#23332e] px-8 sm:px-10 py-4 rounded-full font-serif text-[11px] sm:text-xs uppercase tracking-[0.15em] font-bold transition-all duration-500 hover:-translate-y-[2px] hover:shadow-[0_8px_20px_rgba(35,51,46,0.3)] active:scale-[0.98] w-full sm:w-auto shadow-sm"
-              >
-                Explore the Directory
-              </Link>
-              <Link
-                href={featuredArticle?.slug ? `/articles/${featuredArticle.slug}` : "/stories"}
-                className="inline-flex items-center justify-center bg-transparent border border-[#d6ccbd] text-[#23332e] dark:text-[#f7f4ed] dark:border-warm-limestone/40 hover:bg-[#d6ccbd] hover:text-[#23332e] dark:hover:text-[#23332e] hover:border-[#d6ccbd] px-8 sm:px-10 py-4 rounded-full font-serif text-[11px] sm:text-xs uppercase tracking-[0.15em] font-bold transition-all duration-500 hover:-translate-y-[2px] hover:shadow-[0_8px_20px_rgba(214,204,189,0.3)] active:scale-[0.98] w-full sm:w-auto"
-              >
-                Read Featured Story
-              </Link>
-            </div>
-          </div>
-          <SponsorRecordCard placement={heroPlacement} variant="hero" />
-        </div>
-      </section>
+      <ListingHero listings={postcardListings} />
+      <SponsorRecordCard placement={heroPlacement} variant="hero" />
 
       {/* SECTION 2: Explore Missoula Categories */}
       <section className="relative bg-[#FAF7F2] dark:bg-soft-black py-10 md:py-16 border-y border-warm-limestone/40 dark:border-warm-limestone/10 overflow-hidden">
@@ -291,25 +256,12 @@ export default async function Home() {
           style={{ backgroundImage: 'url("/media/missoula-historical-map-panoramic.webp")' }}
         />
 
-        <ScrollReveal className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-8">
-          <div className="text-center mb-10 md:mb-16">
-            <h2 className="font-serif text-3xl md:text-5xl font-normal text-deep-spruce dark:text-ivory-paper animate-fade-in drop-shadow-sm">
-              Explore Missoula Pillars
-            </h2>
-            {/* Mobile Swipe Hint */}
-            <div className="md:hidden flex items-center justify-center gap-2 mt-4 text-warm-stone dark:text-slate-400 font-mono text-[9px] uppercase tracking-widest font-bold opacity-80">
-              <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-              </svg>
-              <span>Swipe for more categories</span>
-              <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
-            </div>
-          </div>
+        <ScrollReveal className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-8">
+          <h2 className="text-center mb-6 md:mb-16 font-serif text-3xl md:text-5xl font-normal text-deep-spruce dark:text-ivory-paper animate-fade-in drop-shadow-sm">
+            Explore Missoula Pillars
+          </h2>
 
-          <div className="flex overflow-x-auto md:overflow-visible snap-x snap-mandatory md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 pb-8 md:pb-8 lg:pb-16 -mx-6 px-6 sm:-mx-8 sm:px-8 md:mx-0 md:px-0 [&>*]:snap-center [&>*]:min-w-[85vw] sm:[&>*]:min-w-[55vw] md:[&>*]:min-w-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']">
-
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5 md:gap-8 md:pb-8 lg:pb-16">
             {/* Category 1: Food & Drink */}
             <PillarCard
               title="Food & Drink"
