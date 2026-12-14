@@ -163,6 +163,12 @@ export const lostStories: LostStory[] = [
     "deck": "An archived obituary, a builder’s coffee routine and Don Gilder’s neighborhood history lead back to the people at Bug’s.",
     "prompt": "Did you know Babe Bogard or Lawrence “Bugs” Dwyer? Tell us about the pies, the coffee crowd, or a shift you worked at Bug’s.",
     "cover": "barbecue",
+    "articlePhoto": {
+      "src": "/media/lost-missoula/bugs-pie-and-coffee-illustration.webp",
+      "alt": "Polaroid-style illustration of a slice of pie and a cup of coffee on a diner table.",
+      "aspectRatio": "1 / 1",
+      "caption": "Illustration inspired by Babe Bogard’s pies and the morning coffee crowd at Bug’s."
+    },
     "sections": [
       {
         "paragraphs": [
