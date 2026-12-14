@@ -1,0 +1,83 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  color: #28392f;
+  background-color: #ede5d4;
+  background-image: radial-gradient(#967b5020 .6px, transparent .6px);
+  background-size: 5px 5px;
+  border-bottom: 3px double #b19b75;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('/media/missoula-historical-map-panoramic.webp') center 48% / cover;
+  opacity: .28;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #ede5d4db 0%, #ede5d490 43%, #ede5d410 75%);
+  pointer-events: none;
+}
+.inner {
+  max-width: 1264px;
+  margin-inline: auto;
+  padding: 24px 32px 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
+  align-items: center;
+  gap: 32px;
+}
+.masthead { display: flex; align-items: center; gap: 18px; margin-bottom: 15px; }
+.stamp { border: 1px solid #864331; color: #793529; padding: 5px 10px; transform: rotate(-2deg); font-family: var(--font-geist-mono), monospace; font-size: 10px; line-height: 1.4; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.edition { font-family: var(--font-geist-mono), monospace; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: #6e654f; }
+.copy h1 { font-family: var(--font-serif), Georgia, serif; font-size: clamp(42px, 4.4vw, 64px); line-height: 1; font-weight: 600; letter-spacing: -.035em; }
+.copy > p { max-width: 560px; font-size: 13px; line-height: 1.85; margin-top: 13px; color: #514f43; }
+.action { display: inline-flex; gap: 24px; align-items: center; background: #71392d; color: #fff7e7; padding: 11px 16px; margin-top: 19px; font-size: 11px; line-height: 1.7; font-weight: 600; }
+.action:hover { background: #253b31; }
+.hero a:focus-visible { outline: 3px solid #8b5f2d; outline-offset: 5px; }
+.scrapbook { position: relative; width: 100%; min-height: 212px; display: flex; justify-content: flex-end; align-items: center; padding-right: 25px; }
+.memoryNote { position: absolute; top: 40px; right: 235px; width: 140px; color: #7c3f30; font-family: var(--font-serif), Georgia, serif; font-size: 26px; font-style: italic; font-weight: 500; line-height: 1.1; transform: rotate(-7deg); }
+.memoryNote svg { width: 80px; height: 42px; margin: 5px 0 0 22px; transform: rotate(-10deg); }
+.photo { width: 184px; padding: 9px 9px 10px; background: #fffaf0; border: 1px solid #d4c8b0; box-shadow: 3px 5px 10px #4e382621; transform: rotate(5deg); position: relative; margin-bottom: 17px; }
+.photo::before { content: ''; position: absolute; width: 72px; height: 22px; top: -12px; left: 50%; transform: translateX(-50%) rotate(-8deg); background: #cbb887b3; border-inline: 1px solid #bda77750; pointer-events: none; }
+.photoLink { display: block; }
+.photo img { display: block; width: 100%; height: 148px; object-fit: cover; object-position: center 38%; }
+.photo figcaption { font-family: var(--font-serif), Georgia, serif; font-size: 13px; line-height: 1.2; color: #39372b; padding-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 5px; }
+.photoLink:hover figcaption { color: #8a3b2b; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1000px) {
+  .inner { grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; padding-inline: 32px; }
+  .memoryNote { right: 170px; top: 48px; width: 120px; font-size: 22px; }
+  .photo { width: 153px; }
+  .photo img { height: 146px; }
+  .scrapbook { padding-right: 5px; min-height: 212px; }
+}
+@media (max-width: 680px) {
+  .inner { padding: 24px 24px 19px; grid-template-columns: minmax(0, 1fr) 123px; gap: 10px 12px; align-items: start; }
+  .masthead { grid-column: 1 / -1; gap: 10px; margin-bottom: 6px; }
+  .copy { display: contents; }
+  .stamp { font-size: 9px; }
+  .edition { font-size: 8px; letter-spacing: .08em; }
+  .copy h1 { grid-column: 1 / -1; font-size: clamp(39px, 8.5vw, 52px); }
+  .copy > p { grid-column: 1; grid-row: 3; margin-top: 7px; font-size: 12px; line-height: 1.8; }
+  .action { grid-column: 1; grid-row: 4; align-self: start; justify-self: start; gap: 12px; margin-top: 0; padding: 10px 11px; font-size: 10px; }
+  .scrapbook { grid-column: 2; grid-row: 3 / 5; min-height: 154px; padding: 10px 0 15px; margin-top: 0; align-self: center; }
+  .memoryNote { display: none; }
+  .memoryNote svg { position: absolute; width: 54px; height: 30px; right: -5px; top: 18px; transform: rotate(-28deg); }
+  .photo { width: 123px; padding: 6px 6px 8px; margin-bottom: 12px; transform: rotate(4deg); }
+  .photo img { height: 100px; }
+  .photo::before { width: 48px; height: 17px; top: -8px; }
+  .photo figcaption { font-size: 10px; padding-top: 6px; }
+}
+@media (max-width: 359px) {
+  .inner { padding-inline: 20px; grid-template-columns: minmax(0, 1fr) 110px; }
+  .photo { width: 110px; }
+  .memoryNote { right: 123px; width: 135px; font-size: 19px; }
+  .action { font-size: 9px; gap: 9px; }
+}

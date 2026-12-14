@@ -226,6 +226,17 @@ export default async function HistoryPage() {
         </div>
       </section>
 
+      <section className="max-w-[1320px] mx-auto px-6 sm:px-8 pb-16">
+        <div className="border-y border-warm-limestone dark:border-warm-limestone/20 py-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-widest text-smoked-olive dark:text-ivory-paper/75 mb-3">Lost Missoula</p>
+            <h2 className="font-serif text-3xl font-semibold">The businesses we wish we still had.</h2>
+            <p className="mt-3 text-sm leading-relaxed max-w-xl">Help us tell the stories of old restaurants, shops and gathering places. We’re starting with the people who remember them.</p>
+          </div>
+          <Link href="/lost-missoula" className="inline-flex items-center gap-4 font-semibold text-sm underline underline-offset-8 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4">Explore Lost Missoula <span aria-hidden="true">→</span></Link>
+        </div>
+      </section>
+
       {/* Footer */}
       <Footer />
     </div>

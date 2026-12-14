@@ -11,6 +11,8 @@ import { Articles } from './collections/Articles'
 import { Users } from './collections/Users'
 import { Events } from './collections/Events'
 import { History } from './collections/History'
+import { StoryMemories } from './collections/StoryMemories'
+import { LostMissoulaStories } from './collections/LostMissoulaStories'
 import { Partners } from './collections/Partners'
 import { Gallery } from './collections/Gallery'
 import { CuratorProfile } from './globals/CuratorProfile'
@@ -65,13 +67,14 @@ const whitelist = [
 
 export default buildConfig({
   admin: {
+    importMap: { baseDir: path.resolve(dirname) },
     user: 'users',
   },
   cors: whitelist,
   csrf: whitelist,
   sharp,
   editor: lexicalEditor({}),
-  collections: [Media, Directory, Articles, Users, Events, History, Partners, Gallery],
+  collections: [Media, Directory, Articles, Users, Events, History, Partners, Gallery, LostMissoulaStories, StoryMemories],
   globals: [CuratorProfile, HeroCommunityPartner, CategorySponsorPartner, SpotlightProgramPartner],
   secret: payloadSecret || 'local-development-only-secret',
   db: postgresAdapter({
