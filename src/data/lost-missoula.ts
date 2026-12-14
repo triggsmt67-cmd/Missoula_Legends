@@ -91,6 +91,13 @@ export const lostStories: LostStory[] = [
     "deck": "Canmato, Grizzly and the family occasions that brought people back to Tower Pizza on Brooks Street.",
     "prompt": "What was your Tower Pizza order? Tell us about a birthday, team gathering or family night, and share a menu or photo if you have one.",
     "cover": "pizza",
+    "articlePhoto": {
+      "src": "/media/lost-missoula/tower-pizza-recreation.webp",
+      "alt": "Instant-film-style recreation of Tower Pizza’s orange Brooks Street storefront, with red awnings and a round window.",
+      "aspectRatio": "1 / 1",
+      "caption": "Tower Pizza on Brooks Street, recreated from a photo published in 2017.",
+      "credit": "Reference photo from the Tower Pizza Facebook page, published by Alternative Missoula in its 2017 closing announcement."
+    },
     "sections": [
       {
         "paragraphs": [
