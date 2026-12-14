@@ -1,3 +1,5 @@
+type StoryPhoto = { src: string; alt: string; caption?: string; credit?: string }
+
 export type LostStory = {
   slug: string
   name: string
@@ -9,7 +11,8 @@ export type LostStory = {
   cover?: 'drive-in' | 'pizza' | 'barbecue'
   author?: string
   publishedAt?: string
-  photo?: { src: string; alt: string; caption?: string; credit?: string }
+  photo?: StoryPhoto
+  articlePhoto?: StoryPhoto & { aspectRatio: string }
   sections: { title?: string; paragraphs: string[] }[]
   reportingNote: string
   sources: { title: string; url: string }[]
@@ -25,6 +28,13 @@ export const lostStories: LostStory[] = [
     "deck": "Years after the 93 closed, the Watkins family brought its sauce back for a day. Former customers knew what they had come for.",
     "prompt": "Was Duper Sauce part of your usual order? Tell us who you went with, when you worked there, or what you remember about the Watkins family.",
     "cover": "drive-in",
+    "articlePhoto": {
+      "src": "/media/lost-missoula/93-stop-and-go-recreation.webp",
+      "alt": "Black-and-white AI recreation of 93 Stop & Go, with its rooftop sign and a vintage car parked at the walk-up window.",
+      "aspectRatio": "1 / 1",
+      "caption": "93 Stop & Go on Brooks Street, shown in an AI photo recreation.",
+      "credit": "AI photo recreation based on the historical image published by KYSS FM in its 2016 Missoula restaurant retrospective."
+    },
     "sections": [
       {
         "paragraphs": [

@@ -29,7 +29,7 @@ export default async function LostStoryPage({ params }: { params: Promise<{ slug
   const story = await getPublishedLostStory(slug)
   if (!story) notFound()
   const researchPhoto = getLostStoryPhoto(slug)
-  const photo = researchPhoto || story.photo
+  const photo = researchPhoto || story.articlePhoto || story.photo
   const thread = await loadMemoryThread(slug)
   const preview = process.env.LOST_MISSOULA_PREVIEW === '1' || !isPayloadConfigured()
   const date = story.publishedAt
@@ -48,7 +48,7 @@ export default async function LostStoryPage({ params }: { params: Promise<{ slug
               <div><span className={styles.label}>{story.name} · {story.location}</span><h1>{story.headline}</h1><p className={styles.deck}>{story.deck}</p><MemoryDrawerButton>I remember this place</MemoryDrawerButton></div>
               {photo ? (
                 <figure className={styles.archivePhoto}>
-                  <div style={{ aspectRatio: researchPhoto?.aspectRatio }}><Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 960px) 90vw, 480px" className="object-cover" style={{ objectPosition: researchPhoto?.position }} /></div>
+                  <div style={{ aspectRatio: researchPhoto?.aspectRatio ?? story.articlePhoto?.aspectRatio }}><Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 960px) 90vw, 480px" className="object-cover" style={{ objectPosition: researchPhoto?.position }} /></div>
                   {photo.caption ? <figcaption>{photo.caption}</figcaption> : null}
                 </figure>
               ) : story.cover ? <StoryCover kind={story.cover} /> : (
