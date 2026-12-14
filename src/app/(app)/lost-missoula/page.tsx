@@ -53,17 +53,28 @@ export default async function LostMissoulaPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {stories.map(story => {
                 const researchPhoto = getLostStoryPhoto(story.slug)
-                const photo = researchPhoto || story.photo
+                const articlePhoto = !researchPhoto && 'articlePhoto' in story ? story.articlePhoto : undefined
+                const photo = researchPhoto || articlePhoto || story.photo
                 return (
                 <Link key={story.slug} prefetch={false} href={`/lost-missoula/${story.slug}`} className="group relative flex flex-col p-5 sm:p-6 rounded-[2rem] bg-white/60 dark:bg-soft-black/40 backdrop-blur-2xl border border-white/60 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.03)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.15)] hover:shadow-[0_15px_35px_rgb(0,0,0,0.06)] dark:hover:shadow-[0_15px_35px_rgb(0,0,0,0.3)] transition-shadow duration-300 overflow-hidden text-left w-full h-full focus-visible:outline-2 focus-visible:outline-aged-brass focus-visible:outline-offset-4" aria-label={`Read the story of ${story.name}`}>
                   <div className="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-aged-brass/25 to-transparent" />
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[1.25rem] shadow-inner mb-5 bg-[#faf8f5] dark:bg-slate-900 border border-warm-limestone/20 dark:border-warm-limestone/5">
-                    {photo ? (
-                      <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 360px" className="object-cover" style={{ objectPosition: researchPhoto?.position }} />
-                    ) : (
-                      <FeaturedImage src="" alt={story.name} businessName={story.name} fallbackTone="gold" priority={false} sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 360px" />
+                  <figure className="mb-5">
+                    <div
+                      className={`relative aspect-[16/10] w-full overflow-hidden shadow-inner bg-[#faf8f5] dark:bg-slate-900 border border-warm-limestone/20 dark:border-warm-limestone/5 ${articlePhoto ? 'rounded-md' : 'rounded-[1.25rem]'}`}
+                      style={articlePhoto ? { aspectRatio: articlePhoto.aspectRatio } : undefined}
+                    >
+                      {photo ? (
+                        <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 360px" className={articlePhoto ? 'object-contain' : 'object-cover'} style={{ objectPosition: researchPhoto?.position }} />
+                      ) : (
+                        <FeaturedImage src="" alt={story.name} businessName={story.name} fallbackTone="gold" priority={false} sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 360px" />
+                      )}
+                    </div>
+                    {articlePhoto?.caption && (
+                      <figcaption className="mt-2 text-xs leading-relaxed text-smoked-olive dark:text-ivory-paper/75">
+                        {articlePhoto.caption}
+                      </figcaption>
                     )}
-                  </div>
+                  </figure>
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-2.5">
                     <span className="font-mono text-[9px] uppercase tracking-widest text-aged-brass font-bold">{'cover' in story && story.cover ? 'Food & Drink' : story.category}</span>
                     <span className="text-[9px] text-warm-stone/40 font-mono" aria-hidden="true">•</span>
