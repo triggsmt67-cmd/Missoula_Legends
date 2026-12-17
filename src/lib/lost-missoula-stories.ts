@@ -51,6 +51,10 @@ export const getPublishedLostStory = cache(async (slug: string): Promise<LostSto
   const result = await payload.find({ ...publicRead, depth: 1, limit: 1, pagination: false, where: bySlug(slug) })
   const doc = (result.docs as unknown as StoryRecord[]).find(record => record.slug === slug && isPublicStory(record))
   if (!doc) return undefined
+  return toStory(doc)
+})
+
+function toStory(doc: StoryRecord): LostStory {
   return {
     slug: doc.slug, name: doc.name, headline: doc.headline, deck: doc.deck,
     category: doc.category, location: doc.location, author: doc.author, publishedAt: doc.publishedAt,
@@ -60,7 +64,21 @@ export const getPublishedLostStory = cache(async (slug: string): Promise<LostSto
     })),
     sources: doc.sources || [], reportingNote: doc.reportingNote || '',
   }
-})
+}
+
+// Only a logged-in editor can read the latest draft; public queries never use this path.
+export async function getDraftLostStory(slug: string): Promise<LostStory | undefined> {
+  if (!isLostStorySlug(slug) || getLostStory(slug) || !isPayloadConfigured()) return undefined
+  const { getAuthenticatedPayloadUser } = await import('@/lib/payload-auth')
+  const { payload, user } = await getAuthenticatedPayloadUser()
+  if (!user) return undefined
+  const result = await payload.find({
+    collection: 'lost-missoula-stories', draft: true, overrideAccess: false, user,
+    depth: 1, limit: 1, pagination: false, where: { slug: { equals: slug } },
+  })
+  const doc = (result.docs as unknown as StoryRecord[]).find(record => record.slug === slug)
+  return doc ? toStory(doc) : undefined
+}
 
 export async function listPublishedLostStories() {
   if (!isPayloadConfigured()) return lostStories
