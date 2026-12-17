@@ -6,7 +6,7 @@ import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { lostStories } from '@/data/lost-missoula'
 import { getLostStoryPhoto } from '@/data/lost-missoula-photos'
-import { getPublishedLostStory } from '@/lib/lost-missoula-stories'
+import { getDraftLostStory, getPublishedLostStory } from '@/lib/lost-missoula-stories'
 import { FeaturedImage } from '@/components/FeaturedImage'
 import { isPayloadConfigured } from '@/lib/runtime-config'
 import { loadMemoryThread } from '@/lib/memory-thread'
@@ -17,21 +17,25 @@ import styles from '../page.module.css'
 
 export const dynamic = 'force-dynamic'
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+type StoryPageProps = { params: Promise<{ slug: string }>; searchParams: Promise<{ preview?: string | string[] }> }
+
+export async function generateMetadata({ params, searchParams }: StoryPageProps): Promise<Metadata> {
+  if ((await searchParams).preview === '1') return { title: 'Story preview | Missoula Legends', robots: { index: false, follow: false } }
   const { slug } = await params
   const story = await getPublishedLostStory(slug)
   if (!story) return { title: 'Story not found', robots: { index: false, follow: false } }
   return { title: `${story.name}: ${story.headline}`, description: story.deck, alternates: { canonical: `/lost-missoula/${slug}` }, robots: { index: false, follow: true }, openGraph: { title: `${story.name} | Lost Missoula`, description: story.deck, url: `/lost-missoula/${slug}` } }
 }
 
-export default async function LostStoryPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function LostStoryPage({ params, searchParams }: StoryPageProps) {
   const { slug } = await params
-  const story = await getPublishedLostStory(slug)
+  const editorPreview = (await searchParams).preview === '1'
+  const story = editorPreview ? await getDraftLostStory(slug) : await getPublishedLostStory(slug)
   if (!story) notFound()
   const researchPhoto = getLostStoryPhoto(slug)
   const photo = researchPhoto || story.articlePhoto || story.photo
   const thread = await loadMemoryThread(slug)
-  const preview = process.env.LOST_MISSOULA_PREVIEW === '1' || !isPayloadConfigured()
+  const preview = editorPreview || process.env.LOST_MISSOULA_PREVIEW === '1' || !isPayloadConfigured()
   const date = story.publishedAt
     ? new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(story.publishedAt))
     : story.cover ? 'December 10, 2026' : null
@@ -41,6 +45,7 @@ export default async function LostStoryPage({ params }: { params: Promise<{ slug
     <div className={styles.page}>
       <Header />
       <main className={styles.container}>
+        {editorPreview && <p role="status" style={{ padding: '12px 16px', border: '1px solid currentColor', marginBottom: '20px' }}><strong>Draft preview</strong> — Only signed-in editors can see this version. Save your draft and refresh to review changes.</p>}
         <article>
           <header className={styles.storyHeader}>
             <Link href="/lost-missoula" className={styles.backLink}>← Lost Missoula</Link>
