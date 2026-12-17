@@ -63,6 +63,7 @@ export const LostMissoulaStories: CollectionConfig = {
         { name: 'body', type: 'textarea', required: true, admin: { description: 'Leave a blank line between paragraphs.' } },
       ],
     },
+    { name: 'sourcePaste', type: 'ui', admin: { components: { Field: '/components/admin/LostMissoulaSourcePaste#LostMissoulaSourcePaste' } } },
     {
       name: 'sources', type: 'array',
       fields: [
